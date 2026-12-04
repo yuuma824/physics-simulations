@@ -12,7 +12,6 @@ def space(r, t, GM):
 GM = 1.0
 r0 = [1.0, 0.0, 0.0, 1.3]
 
-# 時間を定義（円軌道なので 2π ≒ 6.3秒で1周します）
 t = np.linspace(0, 200, 1000)
 
 sol = odeint(space, r0, t, args=(GM,))
