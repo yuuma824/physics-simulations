@@ -19,17 +19,20 @@ E, psi = np.linalg.eigh(H)
 psi = psi / np.sqrt(dx)
 
 
-print(f"基底状態から第3励起状態まで4つのエネルギー固有値{E[0],E[1],E[2],E[3]}")
+print(f"基底状態から第3励起状態まで4つのエネルギー固有値: {E[:4]}")
 
-plt.plot(x, V * 0.1, color="gray", linestyle="--", alpha=0.5, label="Potential V(x) (scaled)")
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.plot(x, V * 0.1, color="gray", linestyle="--", alpha=0.5, label="Potential V(x) (scaled)")
 
 for i in range(4):
-    plt.plot(x,psi[:,i], label = f"n={i}, E={E[i]:.3f}")
+    ax.plot(x, psi[:, i], label=f"n={i}, E={E[i]:.3f}")
 
-plt.ylim(-1.0, 1.0)
-plt.xlabel("Position x")
-plt.ylabel("波動関数: psi(x)")
-plt.title("Double-Well_Potential_via_Tridiagonal_Diagonalization")
-plt.legend(bbox_to_anchor=(1.02, 1), loc="upper left")
-plt.tight_layout()  
+ax.set_ylim(-1.0, 1.0)
+ax.set_xlabel("Position x")
+ax.set_ylabel("波動関数: psi(x)")
+ax.set_title("Double-Well Potential via Finite Difference Method")
+ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left")
+
+fig.tight_layout()  
 plt.show()
