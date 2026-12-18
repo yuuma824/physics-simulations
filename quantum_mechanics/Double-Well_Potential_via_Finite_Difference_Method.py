@@ -1,4 +1,7 @@
-import numpy as np #Double-Well_Potential_via_Finite_Difference_Method
+#有限差分法を用いた二重井戸型ポテンシャル
+#Double-Well_Potential_via_Finite_Difference_Method
+
+import numpy as np
 import matplotlib.pyplot as plt
 plt.rcParams['font.family'] = 'Meiryo'
 plt.rcParams['axes.unicode_minus'] = False
