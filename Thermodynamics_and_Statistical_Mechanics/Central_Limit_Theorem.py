@@ -6,7 +6,7 @@ N_steps = 500
 
 steps = np.random.choice([1, -1], size=(N_people, N_steps))
 
-final_positions = np.sum(steps, axis=1)
+final_positions = np.sum(steps, axis=1)#行ごとの和
 
 plt.hist(final_positions, bins=30, density=True, color='skyblue', edgecolor='black')
 
