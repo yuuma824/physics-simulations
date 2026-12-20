@@ -1,5 +1,6 @@
 # Stationary_Scattering_in_Quantum_Mechanics_3D
 # 平面波と球面波の干渉,確率流密度ベクトル
+# あんまかも、
 # hbar = m = 1
 import numpy as np
 import matplotlib.pyplot as plt
