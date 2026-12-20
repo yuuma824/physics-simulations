@@ -1,5 +1,5 @@
 #1次元有限深さ井戸型ポテンシャル（1D Finite Potential Well）」の束縛状態
-# ただのコード例
+# ただのコード例 not self
 
 import numpy as np
 import matplotlib.pyplot as plt
