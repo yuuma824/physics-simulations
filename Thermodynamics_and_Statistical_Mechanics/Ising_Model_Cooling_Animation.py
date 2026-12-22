@@ -42,8 +42,4 @@ ani = animation.FuncAnimation(fig, update, frames=frames, interval=50, blit=True
 
 plt.tight_layout()
 
-print("保存中...（少し時間がかかります）")
-ani.save('ising_model.gif', writer='pillow', fps=30) 
-print("保存完了！")
-
 plt.show()
