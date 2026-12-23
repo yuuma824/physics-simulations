@@ -1,6 +1,7 @@
 # オルンシュタイン・ウーレンベック過程の自己相関関数
 # Autocorrelation_Function_of_the_Orenstein_Uhlenbeck_Process_using_fft
 # 高速処理 
+# FFT（ウィーナー・ヒンチンの定理）
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -36,15 +37,18 @@ for alpha, color in zip(alphas, colors):
     for n in range(N):
         positions[:, n + 1] = positions[:, n] - alpha * positions[:, n] * dt + np.sqrt(2 * D * dt) * eta[:, n]
     
-    x_eq = positions[:, 600:]
-    L = x_eq.shape[1]
-    
+    x_eq = positions[:, 600:] #定常状態と見なす後半901個を取り出す
+
     # FFTで全ペア自己相関を一括計算
-    n_fft = 1 << (2 * L - 1).bit_length()
-    f = np.fft.rfft(x_eq, n=n_fft, axis=1)
-    acf_all = np.fft.irfft(f * np.conj(f), n=n_fft, axis=1)[:, :max_lag + 1]
-    counts = L - np.arange(max_lag + 1)
-    C_sim = np.sum(acf_all, axis=0) / (M * counts)
+    L = x_eq.shape[1] #901
+    n_fft = 1 << (2 * L - 1).bit_length() #二進数の桁数を与える:2048までは0埋めする
+    # n_fft = 2*Lでもよい
+    # 1. フーリエ変換して掛け算し、逆変換で戻す
+    f = np.fft.rfft(x_eq, n=n_fft, axis=1) #x_eqを内部フーリエ変換,粒子数の分だけ行sに関数が連なっている
+    acf_all = np.fft.irfft(f * np.conj(f), n=n_fft, axis=1)[:, :max_lag + 1]#取り出し、係数を順に配列に格納
+    counts = L - np.arange(max_lag + 1) #係数が何個のデータから計算されているか
+    C_sim = np.sum(acf_all, axis=0) / (M * counts) #例に(i,j)はi番目の粒子に関するjずらしの結果の和が入ってるから、全体からずらした分を引いた分の要素が詰まっている。
+
     
     ax.plot(tau, C_sim, color=color, label=rf"$\alpha = {alpha}$ ($\tau_c = {1/alpha:.2f}$)")
     ax.plot(tau, (D / alpha) * np.exp(-alpha * tau), linestyle="--", color="black", alpha=0.6)
