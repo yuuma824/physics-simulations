@@ -60,7 +60,7 @@ ax.set_ylabel(r"自己相関関数: $C(\tau)$")
 ax.set_title(r"復元力 $\alpha$ による自己相関関数 $C(\tau)$ の変化")
 ax.legend(loc="best")
 ax.grid(linestyle="--", alpha=0.4)
-ax.tick_params(direction="in", top=True, right=True)
+ax.tick_params(direction = "in", top = True, right = True)
 
 fig.tight_layout()
 plt.show()
