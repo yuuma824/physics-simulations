@@ -29,9 +29,9 @@ for n in range(N):
 
 
 #定常状態の切り出し
-x_eq = positions[:, 400:]
+x_eq = positions[:, 400:]#601個
 
-max_lag = int(4.0/dt) # tau = k*dt のk
+max_lag = int(4.0/dt) # tau = k*dt のk,dt = 0.01
 tau = np.arange(max_lag + 1)*dt
 C_sim = np.zeros(max_lag + 1)
 
