@@ -12,7 +12,7 @@ ax.set_xlim(0, 10)
 ax.set_ylim(-1.5, 1.5)     
 ax.grid(True)
 
-dot, = ax.plot([], [], 'ro', markersize=12)
+dot, = ax.plot([], [], "ro", markersize = 12)
 
 trace, = ax.plot([],[], "b-", linewidth = 2, alpha = 0.6)
 
