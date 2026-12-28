@@ -1,6 +1,6 @@
 # オルンシュタイン・ウーレンベック過程の自己相関関数
 # Autocorrelation_Function_of_the_Orenstein_Uhlenbeck_Process_ex
-#処理速度遅め
+# 処理速度遅め
  
 import numpy as np
 import matplotlib.pyplot as plt
