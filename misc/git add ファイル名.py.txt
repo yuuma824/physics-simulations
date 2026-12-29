@@ -1,3 +1,9 @@
+git add .
+git commit -m "内容を追加"
+git push
+
+
+
 基本の追加、コメントの仕方
 git add 名前.py
 git commit -m "コードを追加"
