@@ -32,7 +32,7 @@ for n in range(N):
 #定常状態の切り出し
 x_eq = positions[:, 400:]#601個
 
-max_lag = int(max_tau/dt) # tau = k*dt のk,dt = 0.01
+max_lag = int(max_tau/dt) # tau = k*dt のk,dt = 0.01, ステップ数,401
 tau = np.arange(max_lag + 1)*dt
 C_sim = np.zeros(max_lag + 1)
 
