@@ -41,7 +41,8 @@ for alpha, color in zip(alphas, colors):
 
     # FFTで全ペア自己相関を一括計算
     L = x_eq.shape[1] #901
-    n_fft = 1 << (2 * L - 1).bit_length() #二進数の桁数を与える:2048までは0埋めする
+    n_fft = 1 << (2 * L - 1).bit_length() #二進数の桁数を与える:2048までは0埋めする #2048
+    #値.bit_length() は桁数
     # n_fft = 2*Lでもよい
     # 1. フーリエ変換して掛け算し、逆変換で戻す
     f = np.fft.rfft(x_eq, n=n_fft, axis=1) #x_eqを内部フーリエ変換,粒子数の分だけ行sに関数が連なっている
