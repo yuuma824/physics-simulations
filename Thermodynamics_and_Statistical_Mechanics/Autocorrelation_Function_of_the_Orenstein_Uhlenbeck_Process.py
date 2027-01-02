@@ -17,6 +17,7 @@ N = round(T/dt) #ステップ数:1000
 alpha = 1.0 #復元力の強さ
 D = 1.0 #拡散係数
 x_0 = 0
+max_tau = 4.0
 
 eta = rng.normal(0.0, 1.0, size = (M, N))
 
@@ -31,7 +32,7 @@ for n in range(N):
 #定常状態の切り出し
 x_eq = positions[:, 400:]#601個
 
-max_lag = int(4.0/dt) # tau = k*dt のk,dt = 0.01
+max_lag = int(max_tau/dt) # tau = k*dt のk,dt = 0.01
 tau = np.arange(max_lag + 1)*dt
 C_sim = np.zeros(max_lag + 1)
 
